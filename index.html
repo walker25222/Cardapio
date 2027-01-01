@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LEBON Boteco — Cardápio & PDV</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js"></script>
+
+  <style>
+    :root {
+      --bg-dark: #121010;
+      --bg-card: #1b1717;
+      --bg-elevated: #241e1e;
+      --wine: #7d151b;
+      --wine-bright: #a31c24;
+      --gold: #f2b705;
+      --gold-soft: #ffd859;
+      --text: #f5f2ef;
+      --muted: #b6aba6;
+      --border: rgba(242, 183, 5, 0.22);
+      --success: #2ea043;
+      --danger: #da3633;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: radial-gradient(circle at top, #251314 0%, var(--bg-dark) 55%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    header {
+      background: linear-gradient(90deg, #160c0d 0%, var(--wine) 50%, #160c0d 100%);
+      border-bottom: 2px solid var(--gold);
+      padding: 16px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      background: var(--bg-dark);
+      border: 2px solid var(--gold);
+      color: var(--gold);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 30px;
+      letter-spacing: 2px;
+      padding: 4px 14px;
+      border-radius: 10px;
+      line-height: 1;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: #f4e6c1;
+      letter-spacing: 0.6px;
+    }
+
+    .nav-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button {
+      font-family: 'Montserrat', sans-serif;
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+    }
+
+    button:active { transform: scale(0.98); }
+
+    .btn {
+      padding: 10px 14px;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-gold { background: var(--gold); color: #161210; }
+    .btn-wine { background: var(--wine-bright); color: #fff; }
+    .btn-dark { background: var(--bg-elevated); color: var(--text); border: 1px solid var(--border); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr 370px;
+      gap: 20px;
+      max-width: 1420px;
+      margin: 0 auto;
+      padding: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 1024px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tab {
+      padding: 9px 14px;
+      background: var(--bg-card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+    }
+
+    .tab.active {
+      background: var(--wine-bright);
+      color: #fff;
+      border-color: var(--gold);
+    }
+
+    .search-input {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 8px;
+      min-width: 240px;
+      font-family: inherit;
+      font-size: 13px;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 12px;
+    }
+
+    .item-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .item-cat {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--gold-soft);
+      margin-bottom: 4px;
+    }
+
+    .item-name {
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .item-desc {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .item-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .price {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 24px;
+      color: var(--gold);
+      letter-spacing: 0.8px;
+    }
+
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      position: sticky;
+      top: 86px;
+    }
+
+    .panel h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 26px;
+      letter-spacing: 1px;
+      color: var(--gold);
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+
+    .cart-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 300px;
+      overflow-y: auto;
+      margin-bottom: 14px;
+    }
+
+    .cart-row {
+      background: var(--bg-elevated);
+      border-radius: 8px;
+      padding: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .qty-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--wine-bright);
+      color: #fff;
+      font-size: 14px;
+    }
+
+    .field {
+      margin-bottom: 10px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .field input, .field select {
+      width: 100%;
+      padding: 9px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+    }
+
+    .total-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-top: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+
+    .total-box span:last-child {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 32px;
+      color: var(--gold);
+    }
+
+    /* Relatório / Vendas */
+    .report-view {
+      max-width: 1420px;
+      margin: 0 auto;
+      padding: 20px;
+      display: none;
+    }
+
+    .report-view.active { display: block; }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .kpi {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .kpi small { color: var(--muted); font-size: 11px; text-transform: uppercase; }
+    .kpi strong { display: block; font-size: 24px; color: var(--gold); margin-top: 6px; }
+
+    .table-wrap {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    th, td {
+      padding: 11px 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      text-align: left;
+    }
+
+    th { background: var(--wine); color: #fff; text-transform: uppercase; font-size: 11px; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--success);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.25s ease;
+      z-index: 100;
+      pointer-events: none;
+    }
+
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 11px;
+      padding: 24px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="brand-badge">LEBON Boteco</div>
+      <div class="brand-sub">
+        Av. Pedro Teixeira, N 1000 - D. Pedro • 92 99257-4021 • @lebonboteco
+      </div>
+    </div>
+    <div class="nav-actions">
+      <button class="btn btn-dark" id="btnViewMenu">Cardápio / PDV</button>
+      <button class="btn btn-gold" id="btnViewReport">Vendas do Expediente (<span id="salesCountBadge">0</span>)</button>
+      <button class="btn btn-success" id="btnExportPdf">Gerar Relatório PDF</button>
+      <button class="btn btn-dark" id="btnExportCsv">Exportar CSV</button>
+    </div>
+  </header>
+
+  <main class="layout" id="posView">
+    <section>
+      <div class="toolbar">
+        <div class="tabs" id="categoryTabs"></div>
+        <input class="search-input" id="searchInput" type="search" placeholder="Buscar bebida, drink, combo..." />
+      </div>
+      <div class="menu-grid" id="menuGrid"></div>
+    </section>
+
+    <aside class="panel">
+      <h2>Comanda Atual</h2>
+      <div class="cart-list" id="cartList">
+        <p style="color: var(--muted); font-size: 12px;">Nenhuma bebida selecionada.</p>
+      </div>
+
+      <div class="field">
+        <label for="tableInput">Mesa / Cliente (opcional)</label>
+        <input id="tableInput" type="text" placeholder="Ex.: Mesa 04 ou João" />
+      </div>
+
+      <div class="field">
+        <label for="paymentSelect">Forma de Pagamento</label>
+        <select id="paymentSelect">
+          <option value="Pix">Pix</option>
+          <option value="Dinheiro">Dinheiro</option>
+          <option value="Cartão de Crédito">Cartão de Crédito</option>
+          <option value="Cartão de Débito">Cartão de Débito</option>
+        </select>
+      </div>
+
+      <div class="total-box">
+        <span>Total</span>
+        <span id="cartTotal">R$ 0,00</span>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+        <button class="btn btn-dark" id="btnClearCart">Limpar</button>
+        <button class="btn btn-wine" id="btnFinishSale">Registrar Venda</button>
+      </div>
+    </aside>
+  </main>
+
+  <section class="report-view" id="reportView">
+    <div class="toolbar">
+      <h2 style="font-family: 'Bebas Neue', sans-serif; font-size: 30px; color: var(--gold); letter-spacing: 1px;">
+        Fechamento de Expediente
+      </h2>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <button class="btn btn-success" id="btnExportPdf2">Baixar PDF Oficial</button>
+        <button class="btn btn-danger" id="btnClearSales">Zerar Expediente</button>
+      </div>
+    </div>
+
+    <div class="kpis" id="kpiGrid"></div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Hora</th>
+            <th>Mesa / Cliente</th>
+            <th>Itens</th>
+            <th>Pagamento</th>
+            <th>Total</th>
+            <th>Ação</th>
+          </tr>
+        </thead>
+        <tbody id="salesTableBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>Centro Comercial Lebon Marché • Dados salvos localmente no navegador (localStorage)</footer>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const MENU_ITEMS = [
+      // BEBIDAS
+      { id: 1, cat: 'Bebidas', name: 'Refrigerante em Lata', price: 8.80 },
+      { id: 2, cat: 'Bebidas', name: 'Schweppes Citrus Lata', price: 8.80 },
+      { id: 3, cat: 'Bebidas', name: 'Água Mineral 350 ml', price: 5.50 },
+      { id: 4, cat: 'Bebidas', name: 'Água c/ Gás 350 ml', price: 6.60 },
+      { id: 5, cat: 'Bebidas', name: 'Água Tônica 350 ml', price: 8.80 },
+      { id: 6, cat: 'Bebidas', name: 'Michelob Long Neck', price: 18.70 },
+      { id: 7, cat: 'Bebidas', name: 'Heineken Long Neck', price: 18.70 },
+      { id: 8, cat: 'Bebidas', name: 'Corona Long Neck', price: 18.70 },
+      { id: 9, cat: 'Bebidas', name: 'Stella Long Neck', price: 18.70 },
+      { id: 10, cat: 'Bebidas', name: 'Heineken 600 ml', price: 26.40 },
+      { id: 11, cat: 'Bebidas', name: 'Stella Gold 600 ml', price: 26.40 },
+      { id: 12, cat: 'Bebidas', name: 'Antarctica 600 ml', price: 19.80 },
+      { id: 13, cat: 'Bebidas', name: 'Amstel 600 ml', price: 22.00 },
+      { id: 14, cat: 'Bebidas', name: 'Original 600 ml', price: 22.00 },
+      { id: 15, cat: 'Bebidas', name: 'Red Bull', price: 19.80 },
+      { id: 16, cat: 'Bebidas', name: 'Skarloff Ice', price: 16.50 },
+      { id: 17, cat: 'Bebidas', name: 'Chopp Brahma 300 ml', price: 13.20 },
+      { id: 18, cat: 'Bebidas', name: 'Chopp Brahma Sujo 300 ml', price: 15.40 },
+      { id: 19, cat: 'Bebidas', name: 'Suco 300 ml', desc: 'Goiaba, acerola, manga, abacaxi c/ hortelã, cupuaçu', price: 16.50 },
+      { id: 20, cat: 'Bebidas', name: 'Suco Jarra 750 ml', desc: 'Goiaba, acerola, manga, abacaxi c/ hortelã, cupuaçu', price: 33.00 },
+
+      // DRINKS
+      { id: 21, cat: 'Drinks', name: 'Negroni', price: 38.50 },
+      { id: 22, cat: 'Drinks', name: 'Caipirinha de Limão', price: 22.00 },
+      { id: 23, cat: 'Drinks', name: 'Caipiroska de Limão', price: 27.50 },
+      { id: 24, cat: 'Drinks', name: 'Caipirinha de Morango', price: 33.00 },
+      { id: 25, cat: 'Drinks', name: 'Caipiroska de Morango', price: 36.30 },
+      { id: 26, cat: 'Drinks', name: 'Caipifrutas', price: 33.00 },
+      { id: 27, cat: 'Drinks', name: 'Gin Tônica', price: 33.00 },
+      { id: 28, cat: 'Drinks', name: 'Gin Tropical', price: 38.50 },
+      { id: 29, cat: 'Drinks', name: 'Gin Morango', price: 38.50 },
+      { id: 30, cat: 'Drinks', name: 'Gin Tanqueray', price: 44.00 },
+      { id: 31, cat: 'Drinks', name: 'Old Parr (dose)', price: 33.00 },
+      { id: 32, cat: 'Drinks', name: 'Black Label (dose)', price: 38.50 },
+      { id: 33, cat: 'Drinks', name: 'Red Label (dose)', price: 27.50 },
+      { id: 34, cat: 'Drinks', name: 'José Cuervo (dose)', price: 38.50 },
+      { id: 35, cat: 'Drinks', name: 'Absolut (dose)', price: 22.00 },
+      { id: 36, cat: 'Drinks', name: 'Gin Tanqueray (dose)', price: 33.00 },
+
+      // BALDE 10 CERVEJAS
+      { id: 37, cat: 'Balde 10 Cervejas', name: 'Long Neck (10 un.)', price: 187.00 },
+      { id: 38, cat: 'Balde 10 Cervejas', name: 'Antarctica 600ml (10 un.)', price: 198.00 },
+      { id: 39, cat: 'Balde 10 Cervejas', name: 'Amstel / Original 600ml (10 un.)', price: 220.00 },
+      { id: 40, cat: 'Balde 10 Cervejas', name: 'Heineken / Stella 600ml (10 un.)', price: 264.00 },
+
+      // COMBOS QUENTES
+      { id: 41, cat: 'Combos Quentes', name: 'Black Label (02 Red Bull)', price: 539.00 },
+      { id: 42, cat: 'Combos Quentes', name: 'Red Label (02 Red Bull)', price: 341.00 },
+      { id: 43, cat: 'Combos Quentes', name: 'Old Parr (02 Red Bull)', price: 495.00 },
+      { id: 44, cat: 'Combos Quentes', name: 'Gin Tanqueray (02 Red Bull)', price: 495.00 },
+      { id: 45, cat: 'Combos Quentes', name: 'Absolut (02 Red Bull)', price: 385.00 },
+      { id: 46, cat: 'Combos Quentes', name: 'Campari (02 Red Bull)', price: 220.00 },
+    ];
+
+    const STORAGE_KEY = 'lebon_boteco_vendas_v1';
+    const CATEGORIES = ['Todos', 'Bebidas', 'Drinks', 'Balde 10 Cervejas', 'Combos Quentes'];
+
+    let activeCategory = 'Todos';
+    let searchTerm = '';
+    let cart = [];
+    let sales = loadSales();
+
+    const formatBRL = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+    function loadSales() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveSales() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(sales));
+      updateBadge();
+    }
+
+    function showToast(msg, color = '#2ea043') {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.style.background = color;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 2400);
+    }
+
+    function updateBadge() {
+      document.getElementById('salesCountBadge').textContent = sales.length;
+    }
+
+    function renderTabs() {
+      const container = document.getElementById('categoryTabs');
+      container.innerHTML = CATEGORIES.map(cat => `
+        <button class="tab ${cat === activeCategory ? 'active' : ''}" data-cat="${cat}">${cat}</button>
+      `).join('');
+      container.querySelectorAll('.tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeCategory = btn.dataset.cat;
+          renderTabs();
+          renderMenu();
+        });
+      });
+    }
+
+    function renderMenu() {
+      const grid = document.getElementById('menuGrid');
+      const filtered = MENU_ITEMS.filter(item => {
+        const matchCat = activeCategory === 'Todos' || item.cat === activeCategory;
+        const matchSearch = item.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+          (item.desc || '').toLowerCase().includes(searchTerm.toLowerCase());
+        return matchCat && matchSearch;
+      });
+
+      grid.innerHTML = filtered.map(item => `
+        <div class="item-card">
+          <div>
+            <div class="item-cat">${item.cat}</div>
+            <div class="item-name">${item.name}</div>
+            ${item.desc ? `<div class="item-desc">${item.desc}</div>` : ''}
+          </div>
+          <div class="item-footer">
+            <span class="price">${formatBRL(item.price)}</span>
+            <button class="btn btn-gold" onclick="addToCart(${item.id})">+ Adicionar</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    window.addToCart = function(id) {
+      const item = MENU_ITEMS.find(i => i.id === id);
+      if (!item) return;
+      const existing = cart.find(c => c.id === id);
+      if (existing) existing.qty += 1;
+      else cart.push({ ...item, qty: 1 });
+      renderCart();
+      showToast(`${item.name} adicionado`);
+    };
+
+    window.changeQty = function(id, delta) {
+      const idx = cart.findIndex(c => c.id === id);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      renderCart();
+    };
+
+    function renderCart() {
+      const list = document.getElementById('cartList');
+      if (!cart.length) {
+        list.innerHTML = '<p style="color: var(--muted); font-size: 12px;">Nenhuma bebida selecionada.</p>';
+        document.getElementById('cartTotal').textContent = formatBRL(0);
+        return;
+      }
+
+      list.innerHTML = cart.map(c => `
+        <div class="cart-row">
+          <div>
+            <div style="font-weight: 700;">${c.name}</div>
+            <div style="color: var(--muted);">${formatBRL(c.price * c.qty)}</div>
+          </div>
+          <div class="qty-controls">
+            <button class="qty-btn" onclick="changeQty(${c.id}, -1)">-</button>
+            <span>${c.qty}</span>
+            <button class="qty-btn" onclick="changeQty(${c.id}, 1)">+</button>
+          </div>
+        </div>
+      `).join('');
+
+      const total = cart.reduce((acc, c) => acc + c.price * c.qty, 0);
+      document.getElementById('cartTotal').textContent = formatBRL(total);
+    }
+
+    document.getElementById('btnClearCart').addEventListener('click', () => {
+      cart = [];
+      renderCart();
+    });
+
+    document.getElementById('btnFinishSale').addEventListener('click', () => {
+      if (!cart.length) return showToast('Adicione pelo menos uma bebida!', '#da3633');
+
+      const now = new Date();
+      const total = cart.reduce((acc, c) => acc + c.price * c.qty, 0);
+      const sale = {
+        id: Date.now(),
+        date: now.toLocaleDateString('pt-BR'),
+        time: now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }),
+        table: document.getElementById('tableInput').value.trim() || 'Balcão',
+        payment: document.getElementById('paymentSelect').value,
+        items: cart.map(c => ({ name: c.name, qty: c.qty, price: c.price })),
+        total
+      };
+
+      sales.unshift(sale);
+      saveSales();
+      cart = [];
+      document.getElementById('tableInput').value = '';
+      renderCart();
+      renderReport();
+      showToast('Venda registrada com sucesso!');
+    });
+
+    function renderReport() {
+      const totalRevenue = sales.reduce((a, s) => a + s.total, 0);
+      const totalUnits = sales.reduce((a, s) => a + s.items.reduce((x, i) => x + i.qty, 0), 0);
+      const ticket = sales.length ? totalRevenue / sales.length : 0;
+
+      document.getElementById('kpiGrid').innerHTML = `
+        <div class="kpi"><small>Faturamento Total</small><strong>${formatBRL(totalRevenue)}</strong></div>
+        <div class="kpi"><small>Pedidos Registrados</small><strong>${sales.length}</strong></div>
+        <div class="kpi"><small>Bebidas Vendidas</small><strong>${totalUnits}</strong></div>
+        <div class="kpi"><small>Ticket Médio</small><strong>${formatBRL(ticket)}</strong></div>
+      `;
+
+      const tbody = document.getElementById('salesTableBody');
+      if (!sales.length) {
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--muted);">Nenhuma venda registrada neste expediente.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = sales.map((s, i) => `
+        <tr>
+          <td>${sales.length - i}</td>
+          <td>${s.date} ${s.time}</td>
+          <td>${s.table}</td>
+          <td>${s.items.map(it => `${it.qty}x ${it.name}`).join(', ')}</td>
+          <td>${s.payment}</td>
+          <td><strong>${formatBRL(s.total)}</strong></td>
+          <td><button class="btn btn-danger" style="padding:5px 9px;font-size:11px;" onclick="deleteSale(${s.id})">Excluir</button></td>
+        </tr>
+      `).join('');
+    }
+
+    window.deleteSale = function(id) {
+      sales = sales.filter(s => s.id !== id);
+      saveSales();
+      renderReport();
+      showToast('Venda removida', '#da3633');
+    };
+
+    document.getElementById('btnClearSales').addEventListener('click', () => {
+      if (!confirm('Deseja realmente apagar todas as vendas do expediente?')) return;
+      sales = [];
+      saveSales();
+      renderReport();
+      showToast('Expediente zerado', '#da3633');
+    });
+
+    document.getElementById('btnExportCsv').addEventListener('click', () => {
+      if (!sales.length) return showToast('Sem vendas para exportar!', '#da3633');
+      const rows = [['Data', 'Hora', 'Mesa/Cliente', 'Pagamento', 'Itens', 'Total']];
+      sales.forEach(s => {
+        rows.push([
+          s.date,
+          s.time,
+          s.table,
+          s.payment,
+          s.items.map(i => `${i.qty}x ${i.name}`).join(' | '),
+          s.total.toFixed(2).replace('.', ',')
+        ]);
+      });
+      const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(';')).join('\n');
+      const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `vendas-lebon-boteco-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    function generatePdfReport() {
+      if (!sales.length) return showToast('Sem vendas para gerar PDF!', '#da3633');
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+
+      const today = new Date().toLocaleDateString('pt-BR');
+      const totalRevenue = sales.reduce((a, s) => a + s.total, 0);
+      const byPayment = {};
+      sales.forEach(s => { byPayment[s.payment] = (byPayment[s.payment] || 0) + s.total; });
+
+      doc.setFillColor(125, 21, 27);
+      doc.rect(0, 0, 210, 28, 'F');
+      doc.setTextColor(242, 183, 5);
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(18);
+      doc.text('LEBON BOTECO - RELATÓRIO DE VENDAS', 14, 13);
+      doc.setTextColor(255, 255, 255);
+      doc.setFontSize(9);
+      doc.text(`Data: ${today}  |  Av. Pedro Teixeira, 1000 - D. Pedro  |  @lebonboteco`, 14, 22);
+
+      doc.setTextColor(20, 20, 20);
+      doc.setFontSize(11);
+      doc.text(`Total de Pedidos: ${sales.length}    |    Faturamento Total: ${formatBRL(totalRevenue)}`, 14, 38);
+
+      const paymentSummary = Object.entries(byPayment)
+        .map(([k, v]) => `${k}: ${formatBRL(v)}`)
+        .join('   •   ');
+      doc.setFontSize(9.5);
+      doc.text(paymentSummary, 14, 45);
+
+      doc.autoTable({
+        startY: 52,
+        head: [['Hora', 'Mesa/Cliente', 'Itens', 'Pagamento', 'Total']],
+        body: sales.map(s => [
+          `${s.date} ${s.time}`,
+          s.table,
+          s.items.map(i => `${i.qty}x ${i.name}`).join(', '),
+          s.payment,
+          formatBRL(s.total)
+        ]),
+        styles: { fontSize: 8.5, cellPadding: 2.5 },
+        headStyles: { fillColor: [125, 21, 27], textColor: [255, 255, 255] }
+      });
+
+      doc.save(`relatorio-lebon-boteco-${new Date().toISOString().slice(0, 10)}.pdf`);
+      showToast('PDF gerado com sucesso!');
+    }
+
+    document.getElementById('btnExportPdf').addEventListener('click', generatePdfReport);
+    document.getElementById('btnExportPdf2').addEventListener('click', generatePdfReport);
+
+    document.getElementById('btnViewMenu').addEventListener('click', () => {
+      document.getElementById('posView').style.display = 'grid';
+      document.getElementById('reportView').classList.remove('active');
+    });
+
+    document.getElementById('btnViewReport').addEventListener('click', () => {
+      document.getElementById('posView').style.display = 'none';
+      document.getElementById('reportView').classList.add('active');
+      renderReport();
+    });
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      searchTerm = e.target.value;
+      renderMenu();
+    });
+
+    renderTabs();
+    renderMenu();
+    renderCart();
+    updateBadge();
+    renderReport();
+  </script>
+</body>
+</html>
