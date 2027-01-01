@@ -39,7 +39,6 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Header compacto e moderno */
     header {
       background: rgba(16, 13, 13, 0.88);
       backdrop-filter: blur(12px);
@@ -70,11 +69,7 @@
       line-height: 1;
     }
 
-    .brand-sub {
-      font-size: 11px;
-      color: var(--muted);
-      letter-spacing: 0.2px;
-    }
+    .brand-sub { font-size: 11px; color: var(--muted); letter-spacing: 0.2px; }
 
     @media (max-width: 900px) { .brand-sub { display: none; } }
 
@@ -91,15 +86,7 @@
 
     button:active { transform: scale(0.97); }
 
-    .btn {
-      padding: 7px 12px;
-      font-size: 12px;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      white-space: nowrap;
-    }
-
+    .btn { padding: 7px 12px; font-size: 12px; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
     .btn-gold { background: var(--gold); color: #161210; }
     .btn-gold:hover { background: var(--gold-soft); }
     .btn-wine { background: var(--wine-bright); color: #fff; }
@@ -108,16 +95,8 @@
     .btn-dark:hover { border-color: var(--border-gold); }
     .btn-success { background: var(--success); color: #fff; }
     .btn-danger { background: var(--danger); color: #fff; }
-    .btn-privacy {
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-    .btn-privacy.active {
-      border-color: var(--gold);
-      color: var(--gold);
-      background: rgba(242, 183, 5, 0.1);
-    }
+    .btn-privacy { background: rgba(255, 255, 255, 0.05); color: var(--text); border: 1px solid var(--border); }
+    .btn-privacy.active { border-color: var(--gold); color: var(--gold); background: rgba(242, 183, 5, 0.1); }
 
     .layout {
       display: grid;
@@ -131,15 +110,7 @@
 
     @media (max-width: 1024px) { .layout { grid-template-columns: 1fr; } }
 
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 16px;
-      align-items: center;
-      justify-content: space-between;
-    }
-
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; align-items: center; justify-content: space-between; }
     .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
 
     .tab {
@@ -170,11 +141,7 @@
 
     .search-input:focus { border-color: var(--gold); }
 
-    .menu-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
-      gap: 12px;
-    }
+    .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); gap: 12px; }
 
     .item-card {
       background: var(--bg-card);
@@ -243,14 +210,7 @@
     .item-footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 4px; }
     .price { font-family: 'Bebas Neue', sans-serif; font-size: 22px; color: var(--gold); letter-spacing: 0.6px; }
 
-    .panel {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 15px;
-      position: sticky;
-      top: 64px;
-    }
+    .panel { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 15px; position: sticky; top: 64px; }
 
     .panel h2 {
       font-family: 'Bebas Neue', sans-serif;
@@ -298,15 +258,7 @@
     }
     .field input:focus, .field select:focus { border-color: var(--gold); }
 
-    .total-box {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 0;
-      border-top: 1px solid var(--border);
-      margin-bottom: 10px;
-    }
-
+    .total-box { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-top: 1px solid var(--border); margin-bottom: 10px; }
     .total-box span:first-child { font-size: 12px; color: var(--muted); font-weight: 600; }
     .total-box span:last-child { font-family: 'Bebas Neue', sans-serif; font-size: 30px; color: var(--gold); }
 
@@ -324,7 +276,6 @@
     th, td { padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,0.05); text-align: left; }
     th { background: rgba(125, 21, 27, 0.85); color: #fff; text-transform: uppercase; font-size: 10px; letter-spacing: 0.5px; }
 
-    /* Balão fixo com Total de Vendas, Comissão 10% e botão Ocultar */
     .floating-summary {
       position: fixed;
       left: 18px;
@@ -349,40 +300,17 @@
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    .floating-header span {
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: var(--muted);
-      font-weight: 700;
-    }
-
-    .floating-eye-btn {
-      background: transparent;
-      color: var(--muted);
-      font-size: 14px;
-      padding: 2px 5px;
-      border-radius: 6px;
-    }
-
+    .floating-header span { font-size: 10px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); font-weight: 700; }
+    .floating-eye-btn { background: transparent; color: var(--muted); font-size: 14px; padding: 2px 5px; border-radius: 6px; }
     .floating-eye-btn:hover { background: rgba(255, 255, 255, 0.08); color: var(--gold); }
 
-    .floating-summary .row {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 14px;
-      font-size: 11.5px;
-    }
-
+    .floating-summary .row { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; font-size: 11.5px; }
     .floating-summary .row + .row { margin-top: 4px; }
     .floating-summary .label { color: var(--muted); font-weight: 500; }
     .floating-summary .val-total { font-family: 'Bebas Neue', sans-serif; font-size: 22px; color: var(--gold); letter-spacing: 0.5px; }
     .floating-summary .val-comm { font-family: 'Bebas Neue', sans-serif; font-size: 20px; color: var(--commission); letter-spacing: 0.5px; }
 
-    @media (max-width: 640px) {
-      .floating-summary { left: 10px; right: 10px; bottom: 10px; min-width: 0; }
-    }
+    @media (max-width: 640px) { .floating-summary { left: 10px; right: 10px; bottom: 10px; min-width: 0; } }
 
     .toast {
       position: fixed;
@@ -495,7 +423,6 @@
     </div>
   </section>
 
-  <!-- Balão fixo com opção de ocultar valores -->
   <div class="floating-summary" aria-live="polite">
     <div class="floating-header">
       <span>Resumo do Expediente</span>
@@ -531,11 +458,6 @@
       { id: 7, cat: 'Bebidas', name: 'Heineken Long Neck', price: 18.70, img: 'https://images.unsplash.com/photo-1618183479302-1e0aa382c36b?auto=format&fit=crop&w=600&q=80' },
       { id: 8, cat: 'Bebidas', name: 'Corona Long Neck', price: 18.70, img: 'https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=600&q=80' },
       { id: 9, cat: 'Bebidas', name: 'Stella Long Neck', price: 18.70, img: 'https://images.unsplash.com/photo-1535958636474-b021ee887b13?auto=format&fit=crop&w=600&q=80' },
-      { id: 10, cat: 'Bebidas', name: 'Heineken 600 ml', price: 26.40, img: 'https://images.unsplash.com/photo-1567696911980-2eed69a46042?auto=format&fit=crop&w=600&q=80' },
-      { id: 11, cat: 'Bebidas', name: 'Stella Gold 600 ml', price: 26.40, img: 'https://images.unsplash.com/photo-1571613316887-6f8d5cbf7ef7?auto=format&fit=crop&w=600&q=80' },
-      { id: 12, cat: 'Bebidas', name: 'Antarctica 600 ml', price: 19.80, img: 'https://images.unsplash.com/photo-1584225064785-c62a8b43d148?auto=format&fit=crop&w=600&q=80' },
-      { id: 13, cat: 'Bebidas', name: 'Amstel 600 ml', price: 22.00, img: 'https://images.unsplash.com/photo-1600788886242-5c965daad3ab?auto=format&fit=crop&w=600&q=80' },
-      { id: 14, cat: 'Bebidas', name: 'Original 600 ml', price: 22.00, img: 'https://images.unsplash.com/photo-1559526324-4b87b5e36e44?auto=format&fit=crop&w=600&q=80' },
       { id: 15, cat: 'Bebidas', name: 'Red Bull', price: 19.80, img: 'https://images.unsplash.com/photo-1622543925917-763c34d1a86e?auto=format&fit=crop&w=600&q=80' },
       { id: 16, cat: 'Bebidas', name: 'Skarloff Ice', price: 16.50, img: 'https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=600&q=80' },
       { id: 17, cat: 'Bebidas', name: 'Chopp Brahma 300 ml', price: 13.20, img: 'https://images.unsplash.com/photo-1532634993-15f421e42ec0?auto=format&fit=crop&w=600&q=80' },
@@ -561,11 +483,11 @@
       { id: 35, cat: 'Drinks', name: 'Absolut (dose)', price: 22.00, img: 'https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=600&q=80' },
       { id: 36, cat: 'Drinks', name: 'Gin Tanqueray (dose)', price: 33.00, img: 'https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=600&q=80' },
 
-      // BALDE 10 CERVEJAS
-      { id: 37, cat: 'Balde 10 Cervejas', name: 'Long Neck (10 un.)', price: 187.00, img: 'https://images.unsplash.com/photo-1608270586620-248524c67de9?auto=format&fit=crop&w=600&q=80' },
-      { id: 38, cat: 'Balde 10 Cervejas', name: 'Antarctica 600ml (10 un.)', price: 198.00, img: 'https://images.unsplash.com/photo-1535958636474-b021ee887b13?auto=format&fit=crop&w=600&q=80' },
-      { id: 39, cat: 'Balde 10 Cervejas', name: 'Amstel / Original 600ml (10 un.)', price: 220.00, img: 'https://images.unsplash.com/photo-1567696911980-2eed69a46042?auto=format&fit=crop&w=600&q=80' },
-      { id: 40, cat: 'Balde 10 Cervejas', name: 'Heineken / Stella 600ml (10 un.)', price: 264.00, img: 'https://images.unsplash.com/photo-1618183479302-1e0aa382c36b?auto=format&fit=crop&w=600&q=80' },
+      // BALDE 10 CERVEJAS (somente Long Necks)
+      { id: 37, cat: 'Balde 10 Cervejas', name: 'Balde Michelob Long Neck (10 un.)', price: 197.00, img: 'https://images.unsplash.com/photo-1608270586620-248524c67de9?auto=format&fit=crop&w=600&q=80' },
+      { id: 38, cat: 'Balde 10 Cervejas', name: 'Balde Heineken Long Neck (10 un.)', price: 197.00, img: 'https://images.unsplash.com/photo-1618183479302-1e0aa382c36b?auto=format&fit=crop&w=600&q=80' },
+      { id: 39, cat: 'Balde 10 Cervejas', name: 'Balde Corona Long Neck (10 un.)', price: 197.00, img: 'https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=600&q=80' },
+      { id: 40, cat: 'Balde 10 Cervejas', name: 'Balde Stella Long Neck (10 un.)', price: 197.00, img: 'https://images.unsplash.com/photo-1535958636474-b021ee887b13?auto=format&fit=crop&w=600&q=80' },
 
       // COMBOS QUENTES
       { id: 41, cat: 'Combos Quentes', name: 'Black Label (02 Red Bull)', price: 539.00, img: 'https://images.unsplash.com/photo-1569529465841-dfecdab7503b?auto=format&fit=crop&w=600&q=80' },
@@ -695,7 +617,7 @@
         : cat === 'Burguer' ? '🍔'
         : /suco/i.test(name) ? '🧃'
         : /água/i.test(name) ? '💧'
-        : /chopp|heineken|corona|stella|michelob|antarctica|amstel|original/i.test(name) ? '🍺'
+        : /chopp|heineken|corona|stella|michelob/i.test(name) ? '🍺'
         : '🥤';
 
       const svg = `
