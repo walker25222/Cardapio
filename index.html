@@ -23,6 +23,7 @@
       --muted: #b6aba6;
       --border: rgba(242, 183, 5, 0.22);
       --success: #2ea043;
+      --commission: #3fb950;
       --danger: #da3633;
     }
 
@@ -33,6 +34,7 @@
       background: radial-gradient(circle at top, #251314 0%, var(--bg-dark) 55%);
       color: var(--text);
       min-height: 100vh;
+      padding-bottom: 105px;
     }
 
     header {
@@ -49,11 +51,7 @@
       justify-content: space-between;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+    .brand { display: flex; align-items: center; gap: 12px; }
 
     .brand-badge {
       background: var(--bg-dark);
@@ -67,17 +65,8 @@
       line-height: 1;
     }
 
-    .brand-sub {
-      font-size: 11px;
-      color: #f4e6c1;
-      letter-spacing: 0.6px;
-    }
-
-    .nav-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    .brand-sub { font-size: 11px; color: #f4e6c1; letter-spacing: 0.6px; }
+    .nav-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
     button {
       font-family: 'Montserrat', sans-serif;
@@ -114,9 +103,7 @@
       align-items: start;
     }
 
-    @media (max-width: 1024px) {
-      .layout { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 1024px) { .layout { grid-template-columns: 1fr; } }
 
     .toolbar {
       display: flex;
@@ -127,11 +114,7 @@
       justify-content: space-between;
     }
 
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
 
     .tab {
       padding: 9px 14px;
@@ -143,11 +126,7 @@
       letter-spacing: 0.7px;
     }
 
-    .tab.active {
-      background: var(--wine-bright);
-      color: #fff;
-      border-color: var(--gold);
-    }
+    .tab.active { background: var(--wine-bright); color: #fff; border-color: var(--gold); }
 
     .search-input {
       background: var(--bg-card);
@@ -163,54 +142,71 @@
     .menu-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-      gap: 12px;
+      gap: 14px;
     }
 
     .item-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 14px;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 10px;
     }
 
-    .item-cat {
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 1px;
+    .item-media { position: relative; height: 145px; background: #140f0f; overflow: hidden; }
+    .item-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.25s ease; }
+    .item-card:hover .item-media img { transform: scale(1.04); }
+
+    .item-media::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(27, 23, 23, 0.92) 0%, rgba(27, 23, 23, 0.08) 55%);
+      pointer-events: none;
+    }
+
+    .item-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 2;
+      background: rgba(18, 16, 16, 0.85);
+      border: 1px solid rgba(242, 183, 5, 0.45);
       color: var(--gold-soft);
-      margin-bottom: 4px;
-    }
-
-    .item-name {
-      font-size: 14px;
+      font-size: 10px;
       font-weight: 700;
-      line-height: 1.3;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      padding: 4px 8px;
+      border-radius: 6px;
     }
 
-    .item-desc {
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 4px;
-    }
-
-    .item-footer {
+    .photo-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 3;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(18, 16, 16, 0.85);
+      border: 1px solid rgba(242, 183, 5, 0.5);
+      color: var(--gold);
+      font-size: 14px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-top: 6px;
+      justify-content: center;
     }
 
-    .price {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 24px;
-      color: var(--gold);
-      letter-spacing: 0.8px;
-    }
+    .photo-btn:hover { background: var(--wine-bright); color: #fff; }
+
+    .item-body { padding: 12px 14px 14px; display: flex; flex-direction: column; justify-content: space-between; flex: 1; gap: 10px; }
+    .item-name { font-size: 14px; font-weight: 700; line-height: 1.3; }
+    .item-desc { font-size: 11px; color: var(--muted); margin-top: 4px; }
+    .item-footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 4px; }
+    .price { font-family: 'Bebas Neue', sans-serif; font-size: 24px; color: var(--gold); letter-spacing: 0.8px; }
 
     .panel {
       background: var(--bg-card);
@@ -231,52 +227,28 @@
       padding-bottom: 8px;
     }
 
-    .cart-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      max-height: 300px;
-      overflow-y: auto;
-      margin-bottom: 14px;
-    }
+    .cart-list { display: flex; flex-direction: column; gap: 8px; max-height: 300px; overflow-y: auto; margin-bottom: 14px; }
 
     .cart-row {
       background: var(--bg-elevated);
       border-radius: 8px;
-      padding: 10px;
+      padding: 8px 10px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       font-size: 12px;
     }
 
-    .qty-controls {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
+    .cart-thumb { width: 40px; height: 40px; border-radius: 8px; object-fit: cover; flex-shrink: 0; border: 1px solid var(--border); background: #140f0f; }
+    .cart-info { flex: 1; min-width: 0; }
+    .cart-info div:first-child { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    .qty-btn {
-      width: 24px;
-      height: 24px;
-      border-radius: 6px;
-      background: var(--wine-bright);
-      color: #fff;
-      font-size: 14px;
-    }
+    .qty-controls { display: flex; align-items: center; gap: 6px; }
+    .qty-btn { width: 24px; height: 24px; border-radius: 6px; background: var(--wine-bright); color: #fff; font-size: 14px; }
 
-    .field {
-      margin-bottom: 10px;
-    }
-
-    .field label {
-      display: block;
-      font-size: 11px;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-
+    .field { margin-bottom: 10px; }
+    .field label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; }
     .field input, .field select {
       width: 100%;
       padding: 9px 10px;
@@ -297,59 +269,62 @@
       margin-bottom: 10px;
     }
 
-    .total-box span:last-child {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 32px;
-      color: var(--gold);
-    }
+    .total-box span:last-child { font-family: 'Bebas Neue', sans-serif; font-size: 32px; color: var(--gold); }
 
-    /* Relatório / Vendas */
-    .report-view {
-      max-width: 1420px;
-      margin: 0 auto;
-      padding: 20px;
-      display: none;
-    }
-
+    .report-view { max-width: 1420px; margin: 0 auto; padding: 20px; display: none; }
     .report-view.active { display: block; }
 
-    .kpis {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    .kpi {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
-    }
-
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .kpi { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
     .kpi small { color: var(--muted); font-size: 11px; text-transform: uppercase; }
     .kpi strong { display: block; font-size: 24px; color: var(--gold); margin-top: 6px; }
+    .kpi.commission strong { color: var(--commission); }
 
-    .table-wrap {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow-x: auto;
+    .table-wrap { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { padding: 11px 12px; border-bottom: 1px solid rgba(255,255,255,0.06); text-align: left; }
+    th { background: var(--wine); color: #fff; text-transform: uppercase; font-size: 11px; }
+
+    /* Balão fixo com Total de Vendas e Comissão 10% */
+    .floating-summary {
+      position: fixed;
+      left: 20px;
+      bottom: 20px;
+      z-index: 60;
+      background: linear-gradient(145deg, #271113 0%, #171313 100%);
+      border: 2px solid var(--gold);
+      border-radius: 16px;
+      padding: 12px 18px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+      min-width: 240px;
     }
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
+    .floating-summary .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 14px;
       font-size: 12px;
     }
 
-    th, td {
-      padding: 11px 12px;
-      border-bottom: 1px solid rgba(255,255,255,0.06);
-      text-align: left;
+    .floating-summary .row + .row {
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(242, 183, 5, 0.2);
     }
 
-    th { background: var(--wine); color: #fff; text-transform: uppercase; font-size: 11px; }
+    .floating-summary .label { color: var(--muted); font-weight: 600; }
+    .floating-summary .val-total { font-family: 'Bebas Neue', sans-serif; font-size: 24px; color: var(--gold); letter-spacing: 0.6px; }
+    .floating-summary .val-comm { font-family: 'Bebas Neue', sans-serif; font-size: 22px; color: var(--commission); letter-spacing: 0.6px; }
+
+    @media (max-width: 640px) {
+      .floating-summary {
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        min-width: 0;
+      }
+    }
 
     .toast {
       position: fixed;
@@ -369,22 +344,14 @@
     }
 
     .toast.show { opacity: 1; transform: translateY(0); }
-
-    footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 11px;
-      padding: 24px;
-    }
+    footer { text-align: center; color: var(--muted); font-size: 11px; padding: 24px; }
   </style>
 </head>
 <body>
   <header>
     <div class="brand">
       <div class="brand-badge">LEBON Boteco</div>
-      <div class="brand-sub">
-        Av. Pedro Teixeira, N 1000 - D. Pedro • 92 99257-4021 • @lebonboteco
-      </div>
+      <div class="brand-sub">Av. Pedro Teixeira, N 1000 - D. Pedro • 92 99257-4021 • @lebonboteco</div>
     </div>
     <div class="nav-actions">
       <button class="btn btn-dark" id="btnViewMenu">Cardápio / PDV</button>
@@ -467,88 +434,162 @@
     </div>
   </section>
 
-  <footer>Centro Comercial Lebon Marché • Dados salvos localmente no navegador (localStorage)</footer>
+  <!-- Balão fixo -->
+  <div class="floating-summary" aria-live="polite">
+    <div class="row">
+      <span class="label">Total de Vendas</span>
+      <span class="val-total" id="floatingTotal">R$ 0,00</span>
+    </div>
+    <div class="row">
+      <span class="label">Minha Comissão (10%)</span>
+      <span class="val-comm" id="floatingCommission">R$ 0,00</span>
+    </div>
+  </div>
+
+  <input type="file" id="photoUploader" accept="image/*" style="display:none;" />
+
+  <footer>Centro Comercial Lebon Marché • Clique no ícone 📷 em qualquer bebida para definir a foto real (salvo localmente)</footer>
   <div class="toast" id="toast"></div>
 
   <script>
+    const COMMISSION_RATE = 0.10;
+
     const MENU_ITEMS = [
       // BEBIDAS
-      { id: 1, cat: 'Bebidas', name: 'Refrigerante em Lata', price: 8.80 },
-      { id: 2, cat: 'Bebidas', name: 'Schweppes Citrus Lata', price: 8.80 },
-      { id: 3, cat: 'Bebidas', name: 'Água Mineral 350 ml', price: 5.50 },
-      { id: 4, cat: 'Bebidas', name: 'Água c/ Gás 350 ml', price: 6.60 },
-      { id: 5, cat: 'Bebidas', name: 'Água Tônica 350 ml', price: 8.80 },
-      { id: 6, cat: 'Bebidas', name: 'Michelob Long Neck', price: 18.70 },
-      { id: 7, cat: 'Bebidas', name: 'Heineken Long Neck', price: 18.70 },
-      { id: 8, cat: 'Bebidas', name: 'Corona Long Neck', price: 18.70 },
-      { id: 9, cat: 'Bebidas', name: 'Stella Long Neck', price: 18.70 },
-      { id: 10, cat: 'Bebidas', name: 'Heineken 600 ml', price: 26.40 },
-      { id: 11, cat: 'Bebidas', name: 'Stella Gold 600 ml', price: 26.40 },
-      { id: 12, cat: 'Bebidas', name: 'Antarctica 600 ml', price: 19.80 },
-      { id: 13, cat: 'Bebidas', name: 'Amstel 600 ml', price: 22.00 },
-      { id: 14, cat: 'Bebidas', name: 'Original 600 ml', price: 22.00 },
-      { id: 15, cat: 'Bebidas', name: 'Red Bull', price: 19.80 },
-      { id: 16, cat: 'Bebidas', name: 'Skarloff Ice', price: 16.50 },
-      { id: 17, cat: 'Bebidas', name: 'Chopp Brahma 300 ml', price: 13.20 },
-      { id: 18, cat: 'Bebidas', name: 'Chopp Brahma Sujo 300 ml', price: 15.40 },
-      { id: 19, cat: 'Bebidas', name: 'Suco 300 ml', desc: 'Goiaba, acerola, manga, abacaxi c/ hortelã, cupuaçu', price: 16.50 },
-      { id: 20, cat: 'Bebidas', name: 'Suco Jarra 750 ml', desc: 'Goiaba, acerola, manga, abacaxi c/ hortelã, cupuaçu', price: 33.00 },
+      { id: 1, cat: 'Bebidas', name: 'Refrigerante em Lata', price: 8.80, img: 'https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=600&q=80' },
+      { id: 2, cat: 'Bebidas', name: 'Schweppes Citrus Lata', price: 8.80, img: 'https://images.unsplash.com/photo-1581006852262-e4307cf6283a?auto=format&fit=crop&w=600&q=80' },
+      { id: 3, cat: 'Bebidas', name: 'Água Mineral 350 ml', price: 5.50, img: 'https://images.unsplash.com/photo-1548839140-29a749e1cf4d?auto=format&fit=crop&w=600&q=80' },
+      { id: 4, cat: 'Bebidas', name: 'Água c/ Gás 350 ml', price: 6.60, img: 'https://images.unsplash.com/photo-1560847456-422d872b6b0c?auto=format&fit=crop&w=600&q=80' },
+      { id: 5, cat: 'Bebidas', name: 'Água Tônica 350 ml', price: 8.80, img: 'https://images.unsplash.com/photo-1523362628745-0c100150b504?auto=format&fit=crop&w=600&q=80' },
+      { id: 6, cat: 'Bebidas', name: 'Michelob Long Neck', price: 18.70, img: 'https://images.unsplash.com/photo-1608270586620-248524c67de9?auto=format&fit=crop&w=600&q=80' },
+      { id: 7, cat: 'Bebidas', name: 'Heineken Long Neck', price: 18.70, img: 'https://images.unsplash.com/photo-1618183479302-1e0aa382c36b?auto=format&fit=crop&w=600&q=80' },
+      { id: 8, cat: 'Bebidas', name: 'Corona Long Neck', price: 18.70, img: 'https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=600&q=80' },
+      { id: 9, cat: 'Bebidas', name: 'Stella Long Neck', price: 18.70, img: 'https://images.unsplash.com/photo-1535958636474-b021ee887b13?auto=format&fit=crop&w=600&q=80' },
+      { id: 10, cat: 'Bebidas', name: 'Heineken 600 ml', price: 26.40, img: 'https://images.unsplash.com/photo-1567696911980-2eed69a46042?auto=format&fit=crop&w=600&q=80' },
+      { id: 11, cat: 'Bebidas', name: 'Stella Gold 600 ml', price: 26.40, img: 'https://images.unsplash.com/photo-1571613316887-6f8d5cbf7ef7?auto=format&fit=crop&w=600&q=80' },
+      { id: 12, cat: 'Bebidas', name: 'Antarctica 600 ml', price: 19.80, img: 'https://images.unsplash.com/photo-1584225064785-c62a8b43d148?auto=format&fit=crop&w=600&q=80' },
+      { id: 13, cat: 'Bebidas', name: 'Amstel 600 ml', price: 22.00, img: 'https://images.unsplash.com/photo-1600788886242-5c965daad3ab?auto=format&fit=crop&w=600&q=80' },
+      { id: 14, cat: 'Bebidas', name: 'Original 600 ml', price: 22.00, img: 'https://images.unsplash.com/photo-1559526324-4b87b5e36e44?auto=format&fit=crop&w=600&q=80' },
+      { id: 15, cat: 'Bebidas', name: 'Red Bull', price: 19.80, img: 'https://images.unsplash.com/photo-1622543925917-763c34d1a86e?auto=format&fit=crop&w=600&q=80' },
+      { id: 16, cat: 'Bebidas', name: 'Skarloff Ice', price: 16.50, img: 'https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=600&q=80' },
+      { id: 17, cat: 'Bebidas', name: 'Chopp Brahma 300 ml', price: 13.20, img: 'https://images.unsplash.com/photo-1532634993-15f421e42ec0?auto=format&fit=crop&w=600&q=80' },
+      { id: 18, cat: 'Bebidas', name: 'Chopp Brahma Sujo 300 ml', price: 15.40, img: 'https://images.unsplash.com/photo-1575037614876-c38a4d44f5b8?auto=format&fit=crop&w=600&q=80' },
+      { id: 19, cat: 'Bebidas', name: 'Suco 300 ml', desc: 'Goiaba, acerola, manga, abacaxi c/ hortelã, cupuaçu', price: 16.50, img: 'https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=600&q=80' },
+      { id: 20, cat: 'Bebidas', name: 'Suco Jarra 750 ml', desc: 'Goiaba, acerola, manga, abacaxi c/ hortelã, cupuaçu', price: 33.00, img: 'https://images.unsplash.com/photo-1534353473418-4cfa6c56fd38?auto=format&fit=crop&w=600&q=80' },
 
       // DRINKS
-      { id: 21, cat: 'Drinks', name: 'Negroni', price: 38.50 },
-      { id: 22, cat: 'Drinks', name: 'Caipirinha de Limão', price: 22.00 },
-      { id: 23, cat: 'Drinks', name: 'Caipiroska de Limão', price: 27.50 },
-      { id: 24, cat: 'Drinks', name: 'Caipirinha de Morango', price: 33.00 },
-      { id: 25, cat: 'Drinks', name: 'Caipiroska de Morango', price: 36.30 },
-      { id: 26, cat: 'Drinks', name: 'Caipifrutas', price: 33.00 },
-      { id: 27, cat: 'Drinks', name: 'Gin Tônica', price: 33.00 },
-      { id: 28, cat: 'Drinks', name: 'Gin Tropical', price: 38.50 },
-      { id: 29, cat: 'Drinks', name: 'Gin Morango', price: 38.50 },
-      { id: 30, cat: 'Drinks', name: 'Gin Tanqueray', price: 44.00 },
-      { id: 31, cat: 'Drinks', name: 'Old Parr (dose)', price: 33.00 },
-      { id: 32, cat: 'Drinks', name: 'Black Label (dose)', price: 38.50 },
-      { id: 33, cat: 'Drinks', name: 'Red Label (dose)', price: 27.50 },
-      { id: 34, cat: 'Drinks', name: 'José Cuervo (dose)', price: 38.50 },
-      { id: 35, cat: 'Drinks', name: 'Absolut (dose)', price: 22.00 },
-      { id: 36, cat: 'Drinks', name: 'Gin Tanqueray (dose)', price: 33.00 },
+      { id: 21, cat: 'Drinks', name: 'Negroni', price: 38.50, img: 'https://images.unsplash.com/photo-1551751299-1b51cab2694c?auto=format&fit=crop&w=600&q=80' },
+      { id: 22, cat: 'Drinks', name: 'Caipirinha de Limão', price: 22.00, img: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=600&q=80' },
+      { id: 23, cat: 'Drinks', name: 'Caipiroska de Limão', price: 27.50, img: 'https://images.unsplash.com/photo-1546171753-97d7676e4602?auto=format&fit=crop&w=600&q=80' },
+      { id: 24, cat: 'Drinks', name: 'Caipirinha de Morango', price: 33.00, img: 'https://images.unsplash.com/photo-1536935338788-846bb9981813?auto=format&fit=crop&w=600&q=80' },
+      { id: 25, cat: 'Drinks', name: 'Caipiroska de Morango', price: 36.30, img: 'https://images.unsplash.com/photo-1560508180-03f285f67ded?auto=format&fit=crop&w=600&q=80' },
+      { id: 26, cat: 'Drinks', name: 'Caipifrutas', price: 33.00, img: 'https://images.unsplash.com/photo-1587223962930-cb7f31384c19?auto=format&fit=crop&w=600&q=80' },
+      { id: 27, cat: 'Drinks', name: 'Gin Tônica', price: 33.00, img: 'https://images.unsplash.com/photo-1556855810-ac404aa91a85?auto=format&fit=crop&w=600&q=80' },
+      { id: 28, cat: 'Drinks', name: 'Gin Tropical', price: 38.50, img: 'https://images.unsplash.com/photo-1570598912173-b2350bd07b67?auto=format&fit=crop&w=600&q=80' },
+      { id: 29, cat: 'Drinks', name: 'Gin Morango', price: 38.50, img: 'https://images.unsplash.com/photo-1595981267035-7b04ca84a82d?auto=format&fit=crop&w=600&q=80' },
+      { id: 30, cat: 'Drinks', name: 'Gin Tanqueray', price: 44.00, img: 'https://images.unsplash.com/photo-1514361892635-6b07e31e75f9?auto=format&fit=crop&w=600&q=80' },
+      { id: 31, cat: 'Drinks', name: 'Old Parr (dose)', price: 33.00, img: 'https://images.unsplash.com/photo-1527281400683-1aae777175f8?auto=format&fit=crop&w=600&q=80' },
+      { id: 32, cat: 'Drinks', name: 'Black Label (dose)', price: 38.50, img: 'https://images.unsplash.com/photo-1569529465841-dfecdab7503b?auto=format&fit=crop&w=600&q=80' },
+      { id: 33, cat: 'Drinks', name: 'Red Label (dose)', price: 27.50, img: 'https://images.unsplash.com/photo-1582819509237-d5b7566f5293?auto=format&fit=crop&w=600&q=80' },
+      { id: 34, cat: 'Drinks', name: 'José Cuervo (dose)', price: 38.50, img: 'https://images.unsplash.com/photo-1516535641981-8759c4239631?auto=format&fit=crop&w=600&q=80' },
+      { id: 35, cat: 'Drinks', name: 'Absolut (dose)', price: 22.00, img: 'https://images.unsplash.com/photo-1605270012917-deb30anchor?auto=format&fit=crop&w=600&q=80' },
+      { id: 36, cat: 'Drinks', name: 'Gin Tanqueray (dose)', price: 33.00, img: 'https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=600&q=80' },
 
       // BALDE 10 CERVEJAS
-      { id: 37, cat: 'Balde 10 Cervejas', name: 'Long Neck (10 un.)', price: 187.00 },
-      { id: 38, cat: 'Balde 10 Cervejas', name: 'Antarctica 600ml (10 un.)', price: 198.00 },
-      { id: 39, cat: 'Balde 10 Cervejas', name: 'Amstel / Original 600ml (10 un.)', price: 220.00 },
-      { id: 40, cat: 'Balde 10 Cervejas', name: 'Heineken / Stella 600ml (10 un.)', price: 264.00 },
+      { id: 37, cat: 'Balde 10 Cervejas', name: 'Long Neck (10 un.)', price: 187.00, img: 'https://images.unsplash.com/photo-1608270586620-248524c67de9?auto=format&fit=crop&w=600&q=80' },
+      { id: 38, cat: 'Balde 10 Cervejas', name: 'Antarctica 600ml (10 un.)', price: 198.00, img: 'https://images.unsplash.com/photo-1535958636474-b021ee887b13?auto=format&fit=crop&w=600&q=80' },
+      { id: 39, cat: 'Balde 10 Cervejas', name: 'Amstel / Original 600ml (10 un.)', price: 220.00, img: 'https://images.unsplash.com/photo-1567696911980-2eed69a46042?auto=format&fit=crop&w=600&q=80' },
+      { id: 40, cat: 'Balde 10 Cervejas', name: 'Heineken / Stella 600ml (10 un.)', price: 264.00, img: 'https://images.unsplash.com/photo-1618183479302-1e0aa382c36b?auto=format&fit=crop&w=600&q=80' },
 
       // COMBOS QUENTES
-      { id: 41, cat: 'Combos Quentes', name: 'Black Label (02 Red Bull)', price: 539.00 },
-      { id: 42, cat: 'Combos Quentes', name: 'Red Label (02 Red Bull)', price: 341.00 },
-      { id: 43, cat: 'Combos Quentes', name: 'Old Parr (02 Red Bull)', price: 495.00 },
-      { id: 44, cat: 'Combos Quentes', name: 'Gin Tanqueray (02 Red Bull)', price: 495.00 },
-      { id: 45, cat: 'Combos Quentes', name: 'Absolut (02 Red Bull)', price: 385.00 },
-      { id: 46, cat: 'Combos Quentes', name: 'Campari (02 Red Bull)', price: 220.00 },
+      { id: 41, cat: 'Combos Quentes', name: 'Black Label (02 Red Bull)', price: 539.00, img: 'https://images.unsplash.com/photo-1569529465841-dfecdab7503b?auto=format&fit=crop&w=600&q=80' },
+      { id: 42, cat: 'Combos Quentes', name: 'Red Label (02 Red Bull)', price: 341.00, img: 'https://images.unsplash.com/photo-1582819509237-d5b7566f5293?auto=format&fit=crop&w=600&q=80' },
+      { id: 43, cat: 'Combos Quentes', name: 'Old Parr (02 Red Bull)', price: 495.00, img: 'https://images.unsplash.com/photo-1527281400683-1aae777175f8?auto=format&fit=crop&w=600&q=80' },
+      { id: 44, cat: 'Combos Quentes', name: 'Gin Tanqueray (02 Red Bull)', price: 495.00, img: 'https://images.unsplash.com/photo-1514361892635-6b07e31e75f9?auto=format&fit=crop&w=600&q=80' },
+      { id: 45, cat: 'Combos Quentes', name: 'Absolut (02 Red Bull)', price: 385.00, img: 'https://images.unsplash.com/photo-1551751299-1b51cab2694c?auto=format&fit=crop&w=600&q=80' },
+      { id: 46, cat: 'Combos Quentes', name: 'Campari (02 Red Bull)', price: 220.00, img: 'https://images.unsplash.com/photo-1570598912173-b2350bd07b67?auto=format&fit=crop&w=600&q=80' },
     ];
 
-    const STORAGE_KEY = 'lebon_boteco_vendas_v1';
+    const SALES_KEY = 'lebon_boteco_vendas_v1';
+    const IMAGES_KEY = 'lebon_boteco_fotos_v1';
     const CATEGORIES = ['Todos', 'Bebidas', 'Drinks', 'Balde 10 Cervejas', 'Combos Quentes'];
 
     let activeCategory = 'Todos';
     let searchTerm = '';
     let cart = [];
-    let sales = loadSales();
+    let sales = loadJSON(SALES_KEY, []);
+    let customPhotos = loadJSON(IMAGES_KEY, {});
+    let editingPhotoId = null;
 
     const formatBRL = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 
-    function loadSales() {
-      try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
-      } catch {
-        return [];
-      }
+    function loadJSON(key, fallback) {
+      try { return JSON.parse(localStorage.getItem(key)) || fallback; } catch { return fallback; }
     }
 
     function saveSales() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(sales));
+      localStorage.setItem(SALES_KEY, JSON.stringify(sales));
       updateBadge();
     }
+
+    function savePhotos() {
+      localStorage.setItem(IMAGES_KEY, JSON.stringify(customPhotos));
+    }
+
+    function getFallbackSvg(cat, name) {
+      const emoji = cat === 'Drinks' ? '🍸'
+        : cat === 'Balde 10 Cervejas' ? '🪣'
+        : cat === 'Combos Quentes' ? '🥃'
+        : /suco/i.test(name) ? '🧃'
+        : /água/i.test(name) ? '💧'
+        : /chopp|heineken|corona|stella|michelob|antarctica|amstel|original/i.test(name) ? '🍺'
+        : '🥤';
+
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="400" height="240" viewBox="0 0 400 240">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#3a1014"/>
+              <stop offset="100%" stop-color="#141010"/>
+            </linearGradient>
+          </defs>
+          <rect width="400" height="240" fill="url(#g)"/>
+          <circle cx="200" cy="110" r="52" fill="#f2b705" fill-opacity="0.12" stroke="#f2b705" stroke-opacity="0.35"/>
+          <text x="200" y="128" font-size="56" text-anchor="middle">${emoji}</text>
+          <text x="200" y="200" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#f2b705" text-anchor="middle" opacity="0.85">${name.replace(/&/g, '&amp;').slice(0, 28)}</text>
+        </svg>`;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    function getItemImage(item) { return customPhotos[item.id] || item.img; }
+
+    window.handleImgError = function(imgEl, id) {
+      const item = MENU_ITEMS.find(i => i.id === id);
+      if (!item) return;
+      imgEl.onerror = null;
+      imgEl.src = getFallbackSvg(item.cat, item.name);
+    };
+
+    window.triggerPhotoUpload = function(id) {
+      editingPhotoId = id;
+      const input = document.getElementById('photoUploader');
+      input.value = '';
+      input.click();
+    };
+
+    document.getElementById('photoUploader').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file || !editingPhotoId) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        customPhotos[editingPhotoId] = reader.result;
+        savePhotos();
+        renderMenu();
+        renderCart();
+        showToast('Foto real atualizada!');
+      };
+      reader.readAsDataURL(file);
+    });
 
     function showToast(msg, color = '#2ea043') {
       const el = document.getElementById('toast');
@@ -560,6 +601,10 @@
 
     function updateBadge() {
       document.getElementById('salesCountBadge').textContent = sales.length;
+      const totalRevenue = sales.reduce((acc, s) => acc + s.total, 0);
+      const commission = totalRevenue * COMMISSION_RATE;
+      document.getElementById('floatingTotal').textContent = formatBRL(totalRevenue);
+      document.getElementById('floatingCommission').textContent = formatBRL(commission);
     }
 
     function renderTabs() {
@@ -587,14 +632,20 @@
 
       grid.innerHTML = filtered.map(item => `
         <div class="item-card">
-          <div>
-            <div class="item-cat">${item.cat}</div>
-            <div class="item-name">${item.name}</div>
-            ${item.desc ? `<div class="item-desc">${item.desc}</div>` : ''}
+          <div class="item-media">
+            <img src="${getItemImage(item)}" alt="${item.name}" onerror="handleImgError(this, ${item.id})" />
+            <span class="item-badge">${item.cat}</span>
+            <button class="photo-btn" title="Trocar foto real" onclick="triggerPhotoUpload(${item.id})">📷</button>
           </div>
-          <div class="item-footer">
-            <span class="price">${formatBRL(item.price)}</span>
-            <button class="btn btn-gold" onclick="addToCart(${item.id})">+ Adicionar</button>
+          <div class="item-body">
+            <div>
+              <div class="item-name">${item.name}</div>
+              ${item.desc ? `<div class="item-desc">${item.desc}</div>` : ''}
+            </div>
+            <div class="item-footer">
+              <span class="price">${formatBRL(item.price)}</span>
+              <button class="btn btn-gold" onclick="addToCart(${item.id})">+ Adicionar</button>
+            </div>
           </div>
         </div>
       `).join('');
@@ -628,8 +679,9 @@
 
       list.innerHTML = cart.map(c => `
         <div class="cart-row">
-          <div>
-            <div style="font-weight: 700;">${c.name}</div>
+          <img class="cart-thumb" src="${getItemImage(c)}" alt="${c.name}" onerror="handleImgError(this, ${c.id})" />
+          <div class="cart-info">
+            <div>${c.name}</div>
             <div style="color: var(--muted);">${formatBRL(c.price * c.qty)}</div>
           </div>
           <div class="qty-controls">
@@ -644,10 +696,7 @@
       document.getElementById('cartTotal').textContent = formatBRL(total);
     }
 
-    document.getElementById('btnClearCart').addEventListener('click', () => {
-      cart = [];
-      renderCart();
-    });
+    document.getElementById('btnClearCart').addEventListener('click', () => { cart = []; renderCart(); });
 
     document.getElementById('btnFinishSale').addEventListener('click', () => {
       if (!cart.length) return showToast('Adicione pelo menos uma bebida!', '#da3633');
@@ -675,11 +724,13 @@
 
     function renderReport() {
       const totalRevenue = sales.reduce((a, s) => a + s.total, 0);
+      const totalCommission = totalRevenue * COMMISSION_RATE;
       const totalUnits = sales.reduce((a, s) => a + s.items.reduce((x, i) => x + i.qty, 0), 0);
       const ticket = sales.length ? totalRevenue / sales.length : 0;
 
       document.getElementById('kpiGrid').innerHTML = `
         <div class="kpi"><small>Faturamento Total</small><strong>${formatBRL(totalRevenue)}</strong></div>
+        <div class="kpi commission"><small>Minha Comissão (10%)</small><strong>${formatBRL(totalCommission)}</strong></div>
         <div class="kpi"><small>Pedidos Registrados</small><strong>${sales.length}</strong></div>
         <div class="kpi"><small>Bebidas Vendidas</small><strong>${totalUnits}</strong></div>
         <div class="kpi"><small>Ticket Médio</small><strong>${formatBRL(ticket)}</strong></div>
@@ -721,7 +772,7 @@
 
     document.getElementById('btnExportCsv').addEventListener('click', () => {
       if (!sales.length) return showToast('Sem vendas para exportar!', '#da3633');
-      const rows = [['Data', 'Hora', 'Mesa/Cliente', 'Pagamento', 'Itens', 'Total']];
+      const rows = [['Data', 'Hora', 'Mesa/Cliente', 'Pagamento', 'Itens', 'Total', 'Comissao (10%)']];
       sales.forEach(s => {
         rows.push([
           s.date,
@@ -729,7 +780,8 @@
           s.table,
           s.payment,
           s.items.map(i => `${i.qty}x ${i.name}`).join(' | '),
-          s.total.toFixed(2).replace('.', ',')
+          s.total.toFixed(2).replace('.', ','),
+          (s.total * COMMISSION_RATE).toFixed(2).replace('.', ',')
         ]);
       });
       const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(';')).join('\n');
@@ -749,6 +801,7 @@
 
       const today = new Date().toLocaleDateString('pt-BR');
       const totalRevenue = sales.reduce((a, s) => a + s.total, 0);
+      const totalCommission = totalRevenue * COMMISSION_RATE;
       const byPayment = {};
       sales.forEach(s => { byPayment[s.payment] = (byPayment[s.payment] || 0) + s.total; });
 
@@ -764,11 +817,13 @@
 
       doc.setTextColor(20, 20, 20);
       doc.setFontSize(11);
-      doc.text(`Total de Pedidos: ${sales.length}    |    Faturamento Total: ${formatBRL(totalRevenue)}`, 14, 38);
+      doc.text(
+        `Pedidos: ${sales.length}   |   Faturamento: ${formatBRL(totalRevenue)}   |   Comissão (10%): ${formatBRL(totalCommission)}`,
+        14,
+        38
+      );
 
-      const paymentSummary = Object.entries(byPayment)
-        .map(([k, v]) => `${k}: ${formatBRL(v)}`)
-        .join('   •   ');
+      const paymentSummary = Object.entries(byPayment).map(([k, v]) => `${k}: ${formatBRL(v)}`).join('   •   ');
       doc.setFontSize(9.5);
       doc.text(paymentSummary, 14, 45);
 
